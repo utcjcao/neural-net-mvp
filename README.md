@@ -1,22 +1,34 @@
-# yourpkg
+# SimpleNN  Tiny Autodiff Engine (Starter Skeleton)
 
-Template Python package/app scaffold generated for kickstarting incubator projects.
+This repository is an **empty shell** for a from-scratch neural network with a
+computation graph and reversemode autodiff. It includes files, functions, type
+signatures, and comments  **no implementations**.
 
-## Getting Started
-
-```bash
-python -m pip install --upgrade pip
-pip install -e .[dev]
+## Structure
+```
+simplenn-autodiff-starter/
+ pyproject.toml
+ src/simplenn/
+   __init__.py
+   tensor.py
+   ops.py
+   autograd.py
+   nn.py
+   losses.py
+   optim.py
+   data.py
+   types.py
+ tests/
+   test_gradcheck.py
+   test_overfit10.py
+   test_loss_decreases.py
+ examples/
+   train_mlp_digits.py
+ .github/workflows/ci.yml
 ```
 
-Run quality checks locally:
-
-```bash
-ruff check .
-black --check .
-mypy yourpkg
-pytest
-```
-
-The project targets Python 3.10+ and ships with GitHub Actions CI configured for
-linting, formatting, type checking, and tests across multiple Python versions.
+### Getting started
+- Implement `Tensor`, core ops, and `backward()`.
+- Make `gradcheck` pass on small graphs.
+- Implement `Linear`, `ReLU`, and `SoftmaxCrossEntropy`.
+- Run `examples/train_mlp_digits.py`.

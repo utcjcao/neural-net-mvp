@@ -3,31 +3,25 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "yourpkg"
-version = "0.1.0"
-description = "Template Python package/app"
+name = "simplenn"
+version = "0.0.0"
+description = "Tiny autodiff engine (starter skeleton)"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Your Name" }]
-dependencies = []
+dependencies = [
+  "numpy",
+]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff", "black", "mypy", "types-requests"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy"]
 
 [tool.pytest.ini_options]
-addopts = "-q --cov=yourpkg --cov-report=term-missing"
+addopts = "-q"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
-lint.select = ["E", "F", "I", "W", "UP"]
-lint.ignore = []
-
-[tool.black]
-line-length = 100
-target-version = ["py310"]
 
 [tool.mypy]
 python_version = "3.10"
-strict = true
-ignore_missing_imports = true
+strict = false
